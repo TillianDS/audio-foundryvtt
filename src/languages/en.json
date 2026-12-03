@@ -59,7 +59,7 @@
   "MOUSND.slot_exists": "Slot already occupied! Please drop onto an empty slot.",
   "MOUSND.slot_icon_descr": "You can choose to display a Font Awesome icon OR browse and choose your own icon. If you don't choose any icon or image, the short text will be displayed.",
   "MOUSND.slot_notassigned": "This slot has not been defined yet! Opening Moulinette Audio…",
-  "MOUSND.soundboard": "Soundboard (by Moulinette)",
+  "MOUSND.soundboard": "Soundboard",
   "MOUSND.soundboard_name": "⚙ Soundboard",
   "MOUSND.soundboards": "Soundboards",
   "MOUSND.soundpads": "SoundPads & SoundBoards",

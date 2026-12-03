@@ -1,5 +1,27 @@
 <form class="standard-form" autocomplete="off" onsubmit="event.preventDefault();">
   <div class="board">
+    {{#if boards}}
+      <div class="board_list">
+        <h4>{{localize "MOUSND.soundboards"}}</h4>
+        <ul>
+          {{#each boards as |board|}}
+          <li data-idx="{{board.idx}}">
+            <a href class="sndBoard">{{board.name}}{{#if board.selected}}<i class="fa-solid fa-star"></i>{{/if}}</a> 
+            <a class="edit" title="{{localize "MOUSND.edit_tooltip"}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a class="delete" title="{{localize "MOUSND.delete_tooltip"}}"><i class="fa-solid fa-trash"></i></a>
+          </li>
+          {{/each}}
+        </ul>
+        <div class="options">
+          <a class="addBoard" title="{{localize "MOUSND.add_board_tooltip"}}"><i class="fa-solid fa-plus-square"></i></a>
+          <i class="spacer"></i>
+          <a class="exportAll" title="{{localize "MOUSND.export_all_tooltip"}}"><i class="fas fa-file-export"></i></a>
+          <a class="importAll" title="{{localize "MOUSND.import_all_tooltip"}}"><i class="fas fa-file-import"></i></a>
+        </div>
+      </div>
+      
+    {{/if}}
+
     <div>
       <div class="options">
         
@@ -45,28 +67,7 @@
         {{/each}}
       </div>
     </div>
-
-    {{#if boards}}
-      <div class="board_list">
-        <h4>{{localize "MOUSND.soundboards"}}</h4>
-        <ul>
-          {{#each boards as |board|}}
-          <li data-idx="{{board.idx}}">
-            <a href class="sndBoard">{{board.name}}{{#if board.selected}}<i class="fa-solid fa-star"></i>{{/if}}</a> 
-            <a class="edit" title="{{localize "MOUSND.edit_tooltip"}}"><i class="fa-solid fa-pen-to-square"></i></a>
-            <a class="delete" title="{{localize "MOUSND.delete_tooltip"}}"><i class="fa-solid fa-trash"></i></a>
-          </li>
-          {{/each}}
-        </ul>
-        <div class="options">
-          <a class="addBoard" title="{{localize "MOUSND.add_board_tooltip"}}"><i class="fa-solid fa-plus-square"></i></a>
-          <i class="spacer"></i>
-          <a class="exportAll" title="{{localize "MOUSND.export_all_tooltip"}}"><i class="fas fa-file-export"></i></a>
-          <a class="importAll" title="{{localize "MOUSND.import_all_tooltip"}}"><i class="fas fa-file-import"></i></a>
-        </div>
-      </div>
-      
-    {{/if}}
+    
   </div>
   
 </form>
