@@ -15,7 +15,7 @@ export class MouSoundboard extends MouApplication {
   private rows: number = 1
   private initialized: boolean = false
   private playing: AnyDict = {};
-  private showList: boolean = false
+  private showList: boolean = true
 
   static DEFAULT_OPTIONS = {
     id: "mou-soundboard",
@@ -138,7 +138,12 @@ export class MouSoundboard extends MouApplication {
 
     // resize windows to fit columns (16 is the padding (8))
     const boardWidth = MouSoundboard.CELL_SIZE * this.cols
-    ;(this as AnyDict).setPosition({"width": boardWidth + 16 + (this.showList ? 150 : 0)})
+    const { left, top } = (this as AnyDict).position
+    ;(this as AnyDict).setPosition({
+      width: boardWidth + 16 + (this.showList ? 150 : 0),
+      left,
+      top
+    })    
     html.find(".sounds").css("max-width", `${boardWidth}px`)
     // .sounds is a CSS grid (see _soundboard.scss) so multi-row slots (1x2, 2x2, ...)
     // can visually span into the row(s) below them - the column count is dynamic
@@ -151,22 +156,22 @@ export class MouSoundboard extends MouApplication {
     html.find(".addRow").on("click", () => {
       this.rows = Math.min(this.rows+1, MouConfig.MAX_ROWS)
       currentUserSoundboard.rows = this.rows
-      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render(true))
+      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render())
     })
     html.find(".remRow").on("click", () => {
       this.rows = Math.max(this.rows-1, 1)
       currentUserSoundboard.rows = this.rows
-      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render(true))
+      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render())
     })
     html.find(".addCol").on("click", () => {
       this.cols = Math.min(this.cols+1, MouConfig.MAX_COLS)
       currentUserSoundboard.cols = this.cols
-      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render(true))
+      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render())
     })
     html.find(".remCol").on("click", () => {
       this.cols = Math.max(this.cols-1, 1)
       currentUserSoundboard.cols = this.cols
-      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render(true))
+      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render())
     })
 
     html.find(".export").on("click", () => {
@@ -219,9 +224,9 @@ export class MouSoundboard extends MouApplication {
                     // build new settings
                     dataV2[newKey] = sound
                   }
-                  MouApplication.setUserSoundboard(dataV2).then(() => parent.render(true))
+                  MouApplication.setUserSoundboard(dataV2).then(() => parent.render())
                 } else {
-                  MouApplication.setUserSoundboard(JSON.parse(json)).then(() => parent.render(true))
+                  MouApplication.setUserSoundboard(JSON.parse(json)).then(() => parent.render())
                 }
               });
             }
@@ -253,7 +258,7 @@ export class MouSoundboard extends MouApplication {
               if ( !form.data.files.length ) return ui.notifications?.error("You did not upload a data file!");
               foundry.utils.readTextFromFile(form.data.files[0]).then(json => {
                 const data = JSON.parse(json)
-                MouApplication.setSettings(SETTINGS_SOUNDBOARDS, data).then(() => parent.render(true))
+                MouApplication.setSettings(SETTINGS_SOUNDBOARDS, data).then(() => parent.render())
               });
             }
           },
@@ -277,7 +282,7 @@ export class MouSoundboard extends MouApplication {
         content: `${(game as Game).i18n!.format("MOUSND.delete_warning", { name: userSoundboard.name})}`,
         yes: () => {
           MouApplication.deleteSoundboard(boardIdx).then(() => {
-            parent.render(true)
+            parent.render()
           })
         }
       });
@@ -299,7 +304,7 @@ export class MouSoundboard extends MouApplication {
                 throw new Error("MouSoundboards | Soundboard name must be at least 3 characters long.")
               }
               MouApplication.createSoundboard(name).then(() => {
-                parent.render(true)
+                parent.render()
               })
             }
           },
@@ -333,7 +338,7 @@ export class MouSoundboard extends MouApplication {
                 throw new Error("MouSoundboards | Soundboard name must be at least 3 characters long.")
               }
               userSoundboard.name = name
-              MouApplication.setUserSoundboard(userSoundboard, boardIdx).then(() => parent.render(true))
+              MouApplication.setUserSoundboard(userSoundboard, boardIdx).then(() => parent.render())
             }
           },
           cancel: {
@@ -351,7 +356,7 @@ export class MouSoundboard extends MouApplication {
       event.preventDefault();
       event.stopPropagation();
       const boardIdx = $(event.currentTarget as HTMLLinkElement).closest("li").data("idx")
-      MouApplication.setCurrentSoundboard(boardIdx).then(() => parent.render(true))
+      MouApplication.setCurrentSoundboard(boardIdx).then(() => parent.render())
     })
 
     html.find(".list").on("click", () => {
@@ -361,7 +366,7 @@ export class MouSoundboard extends MouApplication {
 
     html.find(".toggle").on("click", () => {
       currentUserSoundboard.hideUnused = !currentUserSoundboard.hideUnused
-      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render(true))
+      MouApplication.setUserSoundboard(currentUserSoundboard).then(() => parent.render())
     })
 
     html.find('.snd.used').on("click", ev => this._playSound(ev))
@@ -531,5 +536,15 @@ export class MouSoundboard extends MouApplication {
         return
       }
     }
+  }
+
+  // @ts-ignore
+  override async render(options: AnyDict | boolean = {}) {
+    const opts: AnyDict = typeof options === "boolean" ? { force: options } : { ...options }
+    if((this as AnyDict).rendered) {
+      const { left, top } = (this as AnyDict).position
+      opts.position = { ...(opts.position ?? {}), left, top }
+    }
+    return super.render(opts as any)
   }
 }

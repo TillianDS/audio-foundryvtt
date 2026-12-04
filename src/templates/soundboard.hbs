@@ -5,18 +5,18 @@
         <h4>{{localize "MOUSND.soundboards"}}</h4>
         <ul>
           {{#each boards as |board|}}
-          <li data-idx="{{board.idx}}">
-            <a href class="sndBoard">{{board.name}}{{#if board.selected}}<i class="fa-solid fa-star"></i>{{/if}}</a> 
-            <a class="edit" title="{{localize "MOUSND.edit_tooltip"}}"><i class="fa-solid fa-pen-to-square"></i></a>
-            <a class="delete" title="{{localize "MOUSND.delete_tooltip"}}"><i class="fa-solid fa-trash"></i></a>
+          <li data-idx="{{board.idx}}" class="{{#if board.selected}}selected{{/if}}">
+            <a href class="sndBoard">{{board.name}}</a> 
+            <a class="edit" data-tooltip="{{localize "MOUSND.edit_tooltip"}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a class="delete" data-tooltip="{{localize "MOUSND.delete_tooltip"}}"><i class="fa-solid fa-trash"></i></a>
           </li>
           {{/each}}
         </ul>
         <div class="options">
-          <a class="addBoard" title="{{localize "MOUSND.add_board_tooltip"}}"><i class="fa-solid fa-plus-square"></i></a>
+          <a class="addBoard" data-tooltip="{{localize "MOUSND.add_board_tooltip"}}"><i class="fa-solid fa-plus-square"></i></a>
           <i class="spacer"></i>
-          <a class="exportAll" title="{{localize "MOUSND.export_all_tooltip"}}"><i class="fas fa-file-export"></i></a>
-          <a class="importAll" title="{{localize "MOUSND.import_all_tooltip"}}"><i class="fas fa-file-import"></i></a>
+          <a class="exportAll" data-tooltip="{{localize "MOUSND.export_all_tooltip"}}"><i class="fas fa-file-export"></i></a>
+          <a class="importAll" data-tooltip="{{localize "MOUSND.import_all_tooltip"}}"><i class="fas fa-file-import"></i></a>
         </div>
       </div>
       
@@ -26,20 +26,20 @@
       <div class="options">
         
         <i class="fas fa-ellipsis-h"></i>
-        <a class="remCol" title="{{localize "MOUSND.remove_col_tooltip"}}"><i class="fas fa-minus-circle"></i></a>
-        <a class="addCol" title="{{localize "MOUSND.add_col_tooltip"}}"><i class="fas fa-plus-circle"></i></a>
+        <a class="remCol" data-tooltip="{{localize "MOUSND.remove_col_tooltip"}}"><i class="fas fa-minus-circle"></i></a>
+        <a class="addCol" data-tooltip="{{localize "MOUSND.add_col_tooltip"}}"><i class="fas fa-plus-circle"></i></a>
         
         <i class="fas fa-ellipsis-v"></i>
-        <a class="remRow" title="{{localize "MOUSND.remove_row_tooltip"}}"><i class="fas fa-minus-circle"></i></a>
-        <a class="addRow" title="{{localize "MOUSND.add_row_tooltip"}}"><i class="fas fa-plus-circle"></i></a>
+        <a class="remRow" data-tooltip="{{localize "MOUSND.remove_row_tooltip"}}"><i class="fas fa-minus-circle"></i></a>
+        <a class="addRow" data-tooltip="{{localize "MOUSND.add_row_tooltip"}}"><i class="fas fa-plus-circle"></i></a>
         
         <i class="spacer"></i>
         {{#unless tiny}}
-        <a class="toggle" title="{{localize "MOUSND.toggle_tooltip"}}"><i class="fa-solid fa-eye{{#if hideUnused}}-slash{{/if}}"></i></a>
-        <a class="export" title="{{localize "MOUSND.export_tooltip"}}"><i class="fas fa-file-export"></i></a>
-        <a class="import" title="{{localize "MOUSND.import_tooltip"}}"><i class="fas fa-file-import"></i></a>
+        <a class="toggle" data-tooltip="{{localize "MOUSND.toggle_tooltip"}}"><i class="fa-solid fa-eye{{#if hideUnused}}-slash{{/if}}"></i></a>
+        <a class="export" data-tooltip="{{localize "MOUSND.export_tooltip"}}"><i class="fas fa-file-export"></i></a>
+        <a class="import" data-tooltip="{{localize "MOUSND.import_tooltip"}}"><i class="fas fa-file-import"></i></a>
         {{/unless}}
-        <a class="list" title="{{localize "MOUSND.list_tooltip"}}"><i class="fa-solid fa-list"></i></a>
+        <a class="list" data-tooltip="{{localize "MOUSND.list_tooltip"}}"><i class="fa-solid fa-list"></i></a>
       </div>
 
       <div class="sounds {{#if hideUnused}}hideUnused{{/if}}">
@@ -50,8 +50,8 @@
               <div class="snd used {{#if snd.size}}size{{snd.size}}{{/if}}{{#unless snd.size}}size1{{/unless}} {{#if snd.playing}}playing{{/if}}" data-slot="{{snd.id}}" draggable="true">
               {{#if snd.playing}}<div class="play-icon">&nbsp;</div>{{/if}}
               {{#if snd.icon}}
-                {{#if snd.faIcon}}<i class="{{snd.icon}}" title="{{snd.name}}"></i>{{/if}}
-                {{#unless snd.faIcon}}<img class="icon" title="{{snd.name}}" src="{{snd.icon}}" draggable="true"/>{{/unless}}
+                {{#if snd.faIcon}}<i class="{{snd.icon}}" data-tooltip="{{snd.name}}"></i>{{/if}}
+                {{#unless snd.faIcon}}<img class="icon" data-tooltip="{{snd.name}}" src="{{snd.icon}}" draggable="true"/>{{/unless}}
               {{/if}}
               {{#unless snd.icon}}
                 <p>

@@ -16,8 +16,8 @@
 #                  (optionnel, défaut ".", ou variable d'env BASE_DIR).
 #
 # Exemple:
-#   ./scripts/link-module.sh moulinette-audio-foundryvtt-module moulinette-soundboards
-#   ./scripts/link-module.sh moulinette-soundboards "" ~/projets/moulinette-craft
+#   ./scripts/link-module.sh moulinette-audio-foundryvtt-module audio-foundryvtt
+#   ./scripts/link-module.sh audio-foundryvtt "" ~/projets/moulinette-craft
 #
 # Les liens sont déposés dans ~/.local/share/FoundryVTT<version>/Data/modules
 # (surchargeable via la variable d'env FOUNDRY_DATA_ROOT).

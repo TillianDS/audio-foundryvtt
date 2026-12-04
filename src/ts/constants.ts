@@ -31,10 +31,10 @@ export const SLOT_SIZES = [
 
 /**
  * The constants below can be overridden using the following macro :
- * `game.modules.get("moulinette-soundboards").configs.[CONFIG_NAME] = [NEW_VALUE]`
+ * `game.modules.get("audio-foundryvtt").configs.[CONFIG_NAME] = [NEW_VALUE]`
  * 
  * Example:
- * `game.modules.get("moulinette-soundboards").configs.MAX_ROWS = 10`
+ * `game.modules.get("audio-foundryvtt").configs.MAX_ROWS = 10`
  */
 export default class MouConfig {
 
